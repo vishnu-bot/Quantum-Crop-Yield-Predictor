@@ -8,6 +8,10 @@ from sklearn.metrics import r2_score, mean_absolute_error, mean_squared_error
 import joblib
 import os
 import time
+import sys
+
+# Add parent directory (src) to system path
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 from data_loader import load_data, clean_data
 from preprocessing import get_preprocessor

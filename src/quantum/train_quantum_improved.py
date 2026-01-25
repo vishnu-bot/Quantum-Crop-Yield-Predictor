@@ -13,9 +13,9 @@ import sys
 # Add src to path
 sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
 
-from src.data_loader import load_data, clean_data
-from src.preprocessing import get_preprocessor
-from src.quantum_model import HybridQNN
+from data_loader import load_data, clean_data
+from preprocessing import get_preprocessor
+from quantum_model import HybridQNN
 
 def get_top_features_indices(preprocessor):
     """
@@ -114,7 +114,7 @@ def train_improved_quantum_model():
     optimizer = optim.Adam(model.parameters(), lr=0.02) # Slightly higher LR
     
     # 7. Training Loop
-    epochs = 50 # Increased from 20 to 50
+    epochs = 50 # Increased from 30 to 50
     batch_size = 32
     n_samples = X_train_tensor.shape[0]
     

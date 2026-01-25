@@ -91,11 +91,16 @@ python src/train_classical.py
 │   └── crop_yield.csv      # Dataset file
 ├── models/                 # Saved models and preprocessors
 ├── src/
-│   ├── data_loader.py      # Data loading and cleaning functions
-│   ├── preprocessing.py    # Sklearn preprocessing pipelines
-│   ├── quantum_model.py    # HybridQNN class definition (PennyLane + PyTorch)
-│   ├── train_quantum.py    # Training script for the quantum model
-│   └── ...                 # Other utility scripts
+│   ├── classical/          # Classical ML scripts
+│   │   ├── train_classical.py
+│   │   ├── predict_classical.py
+│   │   └── ...
+│   ├── quantum/            # Quantum ML scripts
+│   │   ├── train_quantum.py
+│   │   ├── train_quantum_improved.py
+│   │   └── ...
+│   ├── data_loader.py      # Shared data loading
+│   └── preprocessing.py    # Shared preprocessing
 ├── README.md               # Project documentation
 └── .gitignore
 ```

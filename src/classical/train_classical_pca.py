@@ -4,6 +4,10 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.ensemble import GradientBoostingRegressor
 import joblib
 import os
+import sys
+
+# Add parent directory (src) to system path
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 from data_loader import load_data, clean_data
 # We load the PRE-TRAINED PCA and PREPROCESSOR from the Quantum run

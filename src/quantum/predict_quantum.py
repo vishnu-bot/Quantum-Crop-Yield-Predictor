@@ -8,7 +8,7 @@ import numpy as np
 # Add src to path
 sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
 
-from src.quantum_model import HybridQNN
+from quantum_model import HybridQNN
 
 def fix_casing(column, value, model):
     """
@@ -89,7 +89,7 @@ def predict_quantum_yield(crop, year, season, state, area, rainfall, fertilizer,
         
         # 4. Load Model
         n_qubits = 8 # Must match training
-        n_layers = 1
+        n_layers = 3
         model = HybridQNN(n_qubits=n_qubits, n_layers=n_layers)
         model.load_state_dict(torch.load('models/quantum_model.pth'))
         model.eval()
