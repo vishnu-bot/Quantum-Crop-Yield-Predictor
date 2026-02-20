@@ -1,111 +1,102 @@
-# Crop Yield Prediction using Hybrid Quantum-Classical Neural Networks
+# Quantum vs Classical Crop Yield Prediction
 
-This project implements a Hybrid Quantum-Classical Neural Network (HQNN) to predict crop yields. It demonstrates the integration of Quantum Machine Learning (QML) techniques with classical deep learning frameworks to solve regression problems in agriculture.
+A comparative study of Classical Machine Learning and Quantum Machine Learning for crop yield prediction, built as a final year research project.
 
-## Overview
+## Research Objective
 
-The goal is to predict crop yield based on various environmental and agricultural factors such as:
-- **Crop Type**
-- **Season**
-- **State**
-- **Area**
-- **Annual Rainfall**
-- **Fertilizer Usage**
-- **Pesticide Usage**
+Investigate whether Quantum Machine Learning (QML) techniques can match or outperform classical ML models for agricultural yield prediction — and understand the current limitations of quantum approaches.
 
-The project explores whether quantum circuits can capture complex patterns in the data more effectively or efficiently than purely classical models. It uses **PennyLane** for quantum circuit simulation and **PyTorch** for the neural network architecture.
+## The 4 Models
 
-## Features
+| # | Model | Approach | Features | R² Score |
+|---|-------|----------|----------|----------|
+| 1 | **Classical (Full)** | Gradient Boosting | All features (~100 after OHE) | **0.9733** |
+| 2 | **Classical (Selected)** | Gradient Boosting | Top 8 features | **0.9746** |
+| 3 | **Pure Quantum** | Quantum Circuit + Linear | 8 PCA components | 0.0449 |
+| 4 | **Hybrid Quantum** | Quantum + Residual Skip | Top 8 selected features | **0.6467** |
 
-- **Data Loading & Cleaning**: Robust handling of agricultural datasets, including missing value imputation and outlier removal.
-- **Preprocessing**: 
-  - One-Hot Encoding for categorical variables (Crop, Season, State).
-  - Standard Scaling for numerical features.
-  - **PCA (Principal Component Analysis)**: Reducing high-dimensional feature space to match the limited number of qubits in the quantum circuit.
-- **Hybrid Quantum Model**:
-  - **Quantum Layer**: Variational Quantum Circuit (VQC) using `AngleEmbedding` and `StronglyEntanglingLayers`.
-  - **Classical Layer**: PyTorch linear layers for final prediction.
-- **Training**: Custom training loop with Mean Squared Error (MSE) loss and Adam optimizer.
+## Key Findings
 
-## Dependencies
+- **Classical ML** achieves excellent accuracy (~97%) with Gradient Boosting on this dataset.
+- **Pure Quantum** struggles significantly (R²=0.04) due to the limited expressibility of a shallow quantum circuit with only a simple linear output.
+- **Hybrid Quantum** with a residual connection achieves R²=0.65, demonstrating that combining quantum and classical techniques can extract meaningful patterns.
+- The **residual connection** was the key architectural innovation that boosted quantum model performance from ~0.04 to ~0.65.
 
-The project requires the following Python libraries:
+## Tech Stack
 
-- `python >= 3.8`
-- `torch`
-- `pennylane`
-- `pandas`
-- `numpy`
-- `scikit-learn`
-- `joblib`
-
-## Installation
-
-1. Clone the repository:
-   ```bash
-   git clone <repository_url>
-   cd <repository_name>
-   ```
-
-2. (Optional) Create a virtual environment:
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
-   ```
-
-3. Install dependencies:
-   ```bash
-   pip install torch pennylane pandas numpy scikit-learn joblib
-   ```
-
-## Usage
-
-### 1. Train the Quantum Model
-
-To train the hybrid quantum-classical model:
-
-```bash
-python src/train_quantum.py
-```
-
-This script will:
-- Load the dataset from `data/crop_yield.csv`.
-- Preprocess the data and apply PCA.
-- Train the `HybridQNN` model.
-- Save the trained model to `models/quantum_model.pth`.
-- Save the preprocessor and PCA objects for inference.
-
-### 2. Classical Baseline (Optional)
-
-If you want to compare with a classical baseline (assuming `train_classical.py` exists):
-
-```bash
-python src/train_classical.py
-```
+- **Quantum ML**: [PennyLane](https://pennylane.ai/) (quantum circuits), PennyLane-Lightning (high-performance simulator)
+- **Classical ML**: scikit-learn (Gradient Boosting Regressor)
+- **Deep Learning**: PyTorch (hybrid neural network training)
+- **Data**: pandas, numpy, scikit-learn (preprocessing, PCA)
+- **Visualization**: matplotlib, seaborn
 
 ## Project Structure
 
 ```
-.
 ├── data/
-│   └── crop_yield.csv      # Dataset file
-├── models/                 # Saved models and preprocessors
+│   └── crop_yield.csv                  # Dataset (19,689 records)
+├── models/                             # Saved model weights & preprocessors
+├── results/                            # Evaluation metrics & plots
+│   ├── metrics.csv                     # All model metrics
+│   ├── r2_comparison.png               # R² bar chart
+│   ├── metrics_comparison.png          # R², MAE, RMSE comparison
+│   ├── prediction_scatter.png          # Actual vs Predicted (2×2 grid)
+│   ├── feature_importance.png          # Top 10 features
+│   └── data_distribution.png           # Yield distribution
 ├── src/
-│   ├── classical/          # Classical ML scripts
-│   │   ├── train_classical.py
-│   │   ├── predict_classical.py
-│   │   └── ...
-│   ├── quantum/            # Quantum ML scripts
-│   │   ├── train_quantum.py
-│   │   ├── train_quantum_improved.py
-│   │   └── ...
-│   ├── data_loader.py      # Shared data loading
-│   └── preprocessing.py    # Shared preprocessing
-├── README.md               # Project documentation
-└── .gitignore
+│   ├── data_loader.py                  # Data loading & cleaning
+│   ├── preprocessing.py                # Feature preprocessing pipeline
+│   ├── evaluate_all.py                 # Unified 4-model evaluation
+│   ├── visualize_results.py            # Research-quality visualizations
+│   ├── classical/
+│   │   ├── classical_model.py          # GBR model builder
+│   │   ├── train_classical.py          # Model 1: Classical (Full)
+│   │   ├── train_classical_selected.py # Model 2: Classical (Selected)
+│   │   ├── analyze_features.py         # Feature importance analysis
+│   │   └── predict_classical.py        # Classical prediction
+│   └── quantum/
+│       ├── quantum_model.py            # PureQuantumModel + HybridQNN
+│       ├── train_quantum.py            # Model 3: Pure Quantum (PCA)
+│       ├── train_quantum_improved.py   # Model 4: Hybrid Quantum
+│       └── predict_quantum.py          # Quantum prediction
+└── README.md
 ```
+
+## Quick Start
+
+### Setup
+```bash
+python -m venv venv
+source venv/bin/activate
+pip install torch pennylane pennylane-lightning pandas numpy scikit-learn joblib matplotlib seaborn
+```
+
+### Train All Models
+```bash
+# Classical models (fast, ~10 seconds each)
+python src/classical/train_classical.py
+python src/classical/train_classical_selected.py
+
+# Quantum models (slower, ~2 minutes each on simulator)
+python src/quantum/train_quantum.py
+python src/quantum/train_quantum_improved.py
+```
+
+### Evaluate & Visualize
+```bash
+python src/evaluate_all.py          # Prints metrics + saves CSV
+python src/visualize_results.py     # Generates 5 research plots
+```
+
+## Dataset
+
+The dataset contains **19,689 records** of Indian crop yield data with features:
+- **Categorical**: Crop (124 types), Season (6), State (33)
+- **Numerical**: Area, Annual Rainfall, Fertilizer, Pesticide, Crop Year
+- **Target**: Yield (kg/hectare)
 
 ## Acknowledgments
 
-- **PennyLane**: For the excellent quantum machine learning library.
-- **PyTorch**: For the deep learning backend.
+- [PennyLane](https://pennylane.ai/) — Quantum machine learning framework
+- [PyTorch](https://pytorch.org/) — Deep learning backend
+- [scikit-learn](https://scikit-learn.org/) — Classical ML and preprocessing
